@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Search, Filter, Star, MapPin, Calendar, ArrowRight, Loader2, Palette, UserRound } from "lucide-react";
 import { useArtistOptions } from "@/hooks/useArtistOptions";
-import { artIllustration } from "@/lib/artIllustrations";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
