@@ -137,7 +137,7 @@ export const STATE_PHOTOS: Record<string, StatePhoto> = {
   Telangana: commonsPhoto(
     "Charminar at Hyderabad Telangana India.jpg",
     "Charminar, the historic landmark of Hyderabad, Telangana",
-    "Wikimedia Commons contributor",
+    "Kavali Chandrakanth KCK",
   ),
   Tripura: commonsPhoto(
     "Neer Mahal Palace, Tripura.jpg",
