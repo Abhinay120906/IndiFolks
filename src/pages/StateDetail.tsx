@@ -3,13 +3,14 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight, MapPin, Users, Palette, Music,
-  Star, Calendar, Play, Loader2, UserRound
+  Star, Loader2, UserRound
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import MainLayout from "@/components/layout/MainLayout";
 import { artIllustration } from "@/lib/artIllustrations";
+import { statePhotoFor } from "@/lib/statePhotography";
 
 const StateDetail = () => {
   const { stateId } = useParams();
@@ -53,6 +54,8 @@ const StateDetail = () => {
     );
   }
 
+  const statePhoto = statePhotoFor(state.name);
+
   return (
     <MainLayout>
       {/* Breadcrumb */}
@@ -68,37 +71,50 @@ const StateDetail = () => {
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-12 md:py-20">
-        <div className="absolute -right-20 -top-20 text-[200px] opacity-10">
-          {state.icon}
-        </div>
+      {/* State-specific photographic hero */}
+      <section className="relative isolate overflow-hidden bg-[#241a15] py-12 md:py-20">
+        <img
+          src={statePhoto.src}
+          alt={statePhoto.alt}
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          loading="eager"
+          decoding="async"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#211914]/90 via-[#211914]/70 to-[#211914]/35" />
         <div className="container relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl"
           >
-            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20">
+            <Badge className="mb-4 border border-white/20 bg-white/15 text-white hover:bg-white/20">
               <MapPin className="mr-1 h-3 w-3" />
               {state.region}
             </Badge>
-            <h1 className="mb-4 font-display text-4xl font-bold text-foreground md:text-5xl lg:text-6xl">
+            <h1 className="mb-4 font-display text-4xl font-bold text-white md:text-5xl lg:text-6xl">
               {state.name}
             </h1>
-            <p className="mb-6 text-lg text-muted-foreground md:text-xl">
+            <p className="mb-6 text-lg text-white/85 md:text-xl">
               {state.description}
             </p>
             <div className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-warm">
+              <div className="flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[#2b211b] shadow-warm">
                 <Palette className="h-5 w-5 text-primary" />
                 <span className="font-medium">{state.artForms.length} Art Forms</span>
               </div>
-              <div className="flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-warm">
+              <div className="flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[#2b211b] shadow-warm">
                 <Users className="h-5 w-5 text-primary" />
                 <span className="font-medium">{state.featuredArtists.length}+ Artists</span>
               </div>
             </div>
+            <a
+              href={statePhoto.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-block text-xs text-white/75 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+            >
+              Photo: {statePhoto.credit} · View source & licence
+            </a>
           </motion.div>
         </div>
       </section>
@@ -172,7 +188,7 @@ const StateDetail = () => {
                       {artForm.description}
                     </p>
                     <Link
-                      to={`/artists?artForm=${artForm.name}`}
+                      to={`/artists?artForm=${encodeURIComponent(artForm.name)}`}
                       className="inline-flex items-center text-sm font-medium text-primary hover:underline"
                     >
                       View Artists
@@ -194,7 +210,7 @@ const StateDetail = () => {
               <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
                 Featured Artists from {state.name}
               </h2>
-              <Link to={`/artists?state=${state.name}`}>
+              <Link to={`/artists?state=${encodeURIComponent(state.name)}`}>
                 <Button variant="outline" className="border-primary/30">
                   View All Artists
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -227,8 +243,7 @@ const StateDetail = () => {
                         )}
                       </div>
                       <Badge
-                        className={`absolute right-3 top-3 ${artist.available ? "bg-green-500 hover:bg-green-600" : ""
-                          }`}
+                        className={`absolute right-3 top-3 ${artist.available ? "bg-green-500 hover:bg-green-600" : ""}`}
                         variant={artist.available ? "default" : "secondary"}
                       >
                         {artist.available ? "Available" : "Not accepting"}
@@ -278,7 +293,7 @@ const StateDetail = () => {
             Explore our curated selection of verified traditional artists and book instantly for your event.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to={`/artists?state=${state.name}`}>
+            <Link to={`/artists?state=${encodeURIComponent(state.name)}`}>
               <Button size="lg" className="bg-gradient-saffron hover:opacity-90">
                 Browse All Artists
                 <ArrowRight className="ml-2 h-5 w-5" />
