@@ -74,7 +74,7 @@ export const STATE_PHOTOS: Record<string, StatePhoto> = {
   "Himachal Pradesh": commonsPhoto(
     "Traditional Wooden Temple Architecture in Himachal Pradesh.jpg",
     "Traditional carved wooden temple architecture in Himachal Pradesh",
-    "Wikimedia Commons contributor",
+    "Rajani Gairshail",
   ),
   Jharkhand: commonsPhoto(
     "Chhau Dancers.jpg",
