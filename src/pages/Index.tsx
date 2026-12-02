@@ -76,7 +76,7 @@ const Index = () => {
           </div>
         </div>}
         <section className="if-hero">
-          <img src={heroImage} alt="Indian folk performance" className="if-hero-image" />
+          <img src={heroImage} alt={HERITAGE_PHOTOS.bihu.alt} className="if-hero-image" />
           <div className="if-hero-overlay" />
           
           <div className="if-container if-hero-inner">
@@ -96,7 +96,7 @@ const Index = () => {
               <div><strong>Artist profiles in one place</strong><span>Compare the artist’s art form, location, portfolio and booking details before sending a request.</span></div>
             </div>
           </div>
-          <div className="if-hero-bottom"><div className="if-container if-trust-row"><span><ShieldCheck size={17}/> Admin-approved listings</span><span><CheckCircle2 size={17}/> Prices shown on profiles</span><span><Users size={17}/> Booking requests</span><span><Clock3 size={17}/> Date availability</span></div></div>
+          <div className="if-hero-bottom"><div className="if-container if-trust-row"><span><ShieldCheck size={17}/> Admin-approved listings</span><span><CheckCircle2 size={17}/> Artist-listed prices</span><span><Users size={17}/> Booking requests</span><span><Clock3 size={17}/> Date availability</span></div></div>
         </section>
 
         <section className="if-section if-stat-section">
