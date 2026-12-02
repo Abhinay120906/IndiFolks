@@ -1,6 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
   ArrowRight, CheckCircle2, ChevronRight, Clock3, MapPin,
   Search, ShieldCheck, Star, Users, UserRound,
@@ -95,7 +94,7 @@ const Index = () => {
             <div className="if-hero-note">
               <div className="if-note-icon"><ShieldCheck size={19} /></div>
               <div><strong>Artist profiles in one place</strong><span>Compare the artist’s art form, location, portfolio and booking details before sending a request.</span></div>
-            </motion.div>
+            </div>
           </div>
           <div className="if-hero-bottom"><div className="if-container if-trust-row"><span><ShieldCheck size={17}/> Admin-approved listings</span><span><CheckCircle2 size={17}/> Prices shown on profiles</span><span><Users size={17}/> Booking requests</span><span><Clock3 size={17}/> Date availability</span></div></div>
         </section>
