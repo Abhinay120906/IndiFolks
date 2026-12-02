@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  ArrowRight, CheckCircle2, ChevronRight, Clock3, Heart, MapPin,
+  ArrowRight, CheckCircle2, ChevronRight, Clock3, MapPin,
   Search, ShieldCheck, Star, Users, UserRound,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -61,7 +61,7 @@ const Index = () => {
     [String(artistCount), "Approved artist profiles"],
     ["36", "States and territories"],
     ["6", "Art categories"],
-    ["Demo", "Safe test payments"],
+    ["Demo", "Simulated payments"],
   ], [artistCount]);
 
   return (
@@ -79,10 +79,10 @@ const Index = () => {
         <section className="if-hero">
           <img src={heroImage} alt="Indian folk performance" className="if-hero-image" />
           <div className="if-hero-overlay" />
-          <div className="if-hero-grain" />
+          
           <div className="if-container if-hero-inner">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }} className="if-hero-copy">
-              <div className="if-eyebrow if-eyebrow-light">Folk and classical artists across India</div>
+            <div className="if-hero-copy">
+              <div className="if-eyebrow if-eyebrow-light">INDIA · FOLK & CLASSICAL PERFORMANCES</div>
               <h1>Find artists for your next <em>celebration.</em></h1>
               <p>Browse folk performers, classical musicians, dancers and traditional artists for weddings, festivals and cultural programmes.</p>
               <form onSubmit={submitSearch} className="if-search">
@@ -90,10 +90,10 @@ const Index = () => {
                 <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search artists, art forms or states" aria-label="Search artists" />
                 <button type="submit">Explore artists <ArrowRight size={17} /></button>
               </form>
-              <div className="if-popular"><span>Popular:</span><Link to="/artists?artForm=Kathak">Kathak</Link><Link to="/artists?artForm=Bharatanatyam">Bharatanatyam</Link><Link to="/states/rajasthan">Rajasthan</Link></div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, delay: .15 }} className="if-hero-note">
-              <div className="if-note-icon"><Verified size={19} /></div>
+              <div className="if-popular"><span>Browse:</span><Link to="/artists?artForm=Kathak">Kathak</Link><Link to="/artists?artForm=Bharatanatyam">Bharatanatyam</Link><Link to="/states/rajasthan">Rajasthan</Link></div>
+            </div>
+            <div className="if-hero-note">
+              <div className="if-note-icon"><ShieldCheck size={19} /></div>
               <div><strong>Artist profiles in one place</strong><span>Compare the artist’s art form, location, portfolio and booking details before sending a request.</span></div>
             </motion.div>
           </div>
