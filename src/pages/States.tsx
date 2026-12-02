@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Search, Filter, ArrowRight, Loader2 } from "lucide-react";
+import { Search, Filter, ArrowRight, Loader2, ImageOff } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import MainLayout from "@/components/layout/MainLayout";
+import { statePhotoFor } from "@/lib/statePhotography";
 
 const regions = ["All", "North", "South", "East", "West", "Central", "Northeast", "Islands", "Other"];
 
@@ -105,52 +106,87 @@ const States = () => {
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredStates.map((state, index) => (
-                <motion.div
-                  key={state.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.03 }}
-                >
-                  <Link
-                    to={`/states/${state.id}`}
-                    className="group relative block overflow-hidden rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-warm"
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredStates.map((state, index) => {
+                const photo = statePhotoFor(state.name);
+
+                return (
+                  <motion.div
+                    key={state.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: Math.min(index * 0.025, 0.3) }}
+                    className="h-full"
                   >
-                    {/* Icon Background */}
-                    <div className="absolute -right-4 -top-4 text-7xl opacity-10 transition-transform group-hover:scale-110 group-hover:opacity-20">
-                      {state.icon}
-                    </div>
+                    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-warm">
+                      <Link to={`/states/${state.id}`} className="block flex-1">
+                        {/* State photograph */}
+                        <div className="relative h-44 overflow-hidden bg-muted">
+                          <div className="absolute inset-0 flex items-center justify-center text-6xl text-muted-foreground/25">
+                            {state.icon || <ImageOff className="h-10 w-10" />}
+                          </div>
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            loading="lazy"
+                            decoding="async"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                            }}
+                            className="relative z-[1] h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 z-[2] h-16 bg-gradient-to-t from-black/25 to-transparent" />
+                          <span className="absolute left-3 top-3 z-[3] rounded-full border border-white/60 bg-white/95 px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
+                            {state.region}
+                          </span>
+                        </div>
 
-                    <div className="relative">
-                      {/* Region Badge */}
-                      <span className="mb-2 inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                        {state.region}
-                      </span>
+                        {/* State information */}
+                        <div className="p-4">
+                          <div className="mb-2 flex items-start justify-between gap-3">
+                            <h3 className="font-display text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+                              {state.name}
+                            </h3>
+                            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                          </div>
 
-                      <h3 className="mb-2 font-display text-lg font-semibold text-foreground group-hover:text-primary">
-                        {state.name}
-                      </h3>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                            <span>
+                              <strong className="font-semibold text-foreground">{state.artForms}</strong> Art Forms
+                            </span>
+                            <span aria-hidden="true">•</span>
+                            <span>
+                              <strong className="font-semibold text-foreground">{state.artists}</strong> Artists
+                            </span>
+                          </div>
 
-                      <div className="mb-4 flex gap-3 text-sm text-muted-foreground">
-                        <span>{state.artForms} Art Forms</span>
-                        <span>•</span>
-                        <span>{state.artists} Artists</span>
+                          <p className="mt-3 text-sm font-medium text-primary">
+                            Explore artists and traditions
+                          </p>
+                        </div>
+                      </Link>
+
+                      {/* Photo attribution links to the original file and licence */}
+                      <div className="border-t border-border/80 bg-muted/20 px-4 py-2">
+                        <a
+                          href={photo.source}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] text-muted-foreground transition-colors hover:text-primary"
+                          aria-label={`Photo by ${photo.credit}; open image source and licence`}
+                        >
+                          Photo: {photo.credit} · View source & licence
+                        </a>
                       </div>
-
-                      <span className="inline-flex items-center text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                        Explore
-                        <ArrowRight className="ml-1 h-4 w-4" />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
+                    </article>
+                  </motion.div>
+                );
+              })}
             </div>
           )}
 
           {/* No Results */}
-          {filteredStates.length === 0 && (
+          {!isLoading && filteredStates.length === 0 && (
             <div className="py-12 text-center">
               <p className="text-lg text-muted-foreground">No states found matching your search.</p>
             </div>
