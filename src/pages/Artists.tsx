@@ -2,9 +2,8 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Search, Filter, Star, MapPin, Calendar, ArrowRight, Loader2, Palette } from "lucide-react";
+import { Search, Filter, Star, MapPin, Calendar, ArrowRight, Loader2, Palette, UserRound } from "lucide-react";
 import { useArtistOptions } from "@/hooks/useArtistOptions";
-import { artIllustration } from "@/lib/artIllustrations";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -185,15 +184,11 @@ const Artists = () => {
                     {/* Artist Image */}
                     <div className="relative aspect-[4/3] bg-gradient-to-br from-primary/10 to-accent/10">
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <img
-                          src={artist.profileImage || artist.gallery?.[0]?.url || artIllustration(artist.artCategory)}
-                          className="h-full w-full object-cover"
-                          loading="lazy"
-                          alt={artist.profileImage || artist.gallery?.[0]?.url ? artist.name : `Illustrative ${artist.artCategory || "traditional art"} image (not this artist)`}
-                        />
-                        {!artist.profileImage&&!artist.gallery?.[0]?.url&&(
-                          <div className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-1 text-[10px] text-white">
-                            Illustrative category image
+                        {artist.profileImage || artist.gallery?.[0]?.url ? (
+                          <img src={artist.profileImage || artist.gallery?.[0]?.url} className="h-full w-full object-cover" loading="lazy" alt={`Profile photograph of ${artist.name}`} />
+                        ) : (
+                          <div className="if-artist-no-photo" role="img" aria-label={`No profile photograph uploaded by ${artist.name}`}>
+                            <UserRound size={42} strokeWidth={1.2}/><span>Photo not provided</span>
                           </div>
                         )}
                       </div>

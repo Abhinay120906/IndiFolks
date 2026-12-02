@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Heart, UserRound, ChevronDown } from "lucide-react";
+import { Menu, X, Heart, UserRound } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/artists", label: "Find Artists" },
-  { href: "/states", label: "Explore States" },
+  { href: "/artists", label: "Artists" },
+  { href: "/states", label: "By state" },
   { href: "/about", label: "How it works" },
 ];
 
@@ -22,7 +22,7 @@ const Header = () => {
       <nav className="if-nav-links">
         <Link to="/" className={cn(location.pathname === "/" && "active")}>Home</Link>
         {links.map(link => <Link key={link.href} to={link.href} className={cn(location.pathname.startsWith(link.href) && "active")}>{link.label}</Link>)}
-        <Link to="/artists" className="if-nav-dropdown">Art forms <ChevronDown size={14}/></Link>
+        
         {artist && <Link to="/artist/dashboard" className={cn(location.pathname.startsWith("/artist/dashboard") && "active")}>Artist Dashboard</Link>}
       </nav>
       <div className="if-nav-actions">

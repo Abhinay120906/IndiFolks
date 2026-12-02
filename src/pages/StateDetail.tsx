@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight, MapPin, Users, Palette, Music,
-  Star, Calendar, Play, Loader2
+  Star, Calendar, Play, Loader2, UserRound
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -218,11 +218,13 @@ const StateDetail = () => {
                     {/* Artist Image */}
                     <div className="relative aspect-square bg-gradient-to-br from-primary/10 to-accent/10">
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <img
-                          src={artist.profileImage || artist.gallery?.[0]?.url || artIllustration("Traditional Arts")}
-                          className="h-full w-full object-cover"
-                          alt={artist.name}
-                        />
+                        {artist.profileImage || artist.gallery?.[0]?.url ? (
+                          <img src={artist.profileImage || artist.gallery?.[0]?.url} className="h-full w-full object-cover" alt={`Profile photograph of ${artist.name}`} />
+                        ) : (
+                          <div className="if-artist-no-photo" role="img" aria-label={`No profile photograph uploaded by ${artist.name}`}>
+                            <UserRound size={42} strokeWidth={1.2}/><span>Photo not provided</span>
+                          </div>
+                        )}
                       </div>
                       <Badge
                         className={`absolute right-3 top-3 ${artist.available ? "bg-green-500 hover:bg-green-600" : ""
